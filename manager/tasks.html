@@ -51,7 +51,7 @@
       <button class="hamburger-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
       <div>
         <h1 class="topbar-title">Task Learning Path Configuration</h1>
-        <div class="topbar-subtitle">Configure Tasks 1 through 20 for automated progression</div>
+        <div class="topbar-subtitle" id="tasks-subtitle">Configure tasks for automated progression</div>
       </div>
       <div class="topbar-actions">
       </div>
@@ -153,6 +153,8 @@
     function renderTasks() {
       const tasks = DB.Tasks.all();
       const tbody = document.getElementById('tasks-table-body');
+      
+      document.getElementById('tasks-subtitle').textContent = `Configure Tasks 1 through ${tasks.length} for automated progression`;
 
       tbody.innerHTML = tasks.map(t => `
         <tr draggable="true" data-id="${t.id}" ondragstart="handleDragStart(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" ondragend="handleDragEnd(event)">

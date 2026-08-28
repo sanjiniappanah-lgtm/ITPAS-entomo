@@ -81,7 +81,7 @@ const Charts = {
         maintainAspectRatio: false,
         scales: {
           x: { stacked: true, grid: { display: false }, ticks: { color: '#64748b', font: { family: 'Inter' } } },
-          y: { stacked: true, max: 20, grid: { color: 'rgba(100,116,139,0.1)' }, ticks: { color: '#64748b', font: { family: 'Inter' } } },
+          y: { stacked: true, max: DB.Tasks.all().length || 20, grid: { color: 'rgba(100,116,139,0.1)' }, ticks: { color: '#64748b', font: { family: 'Inter' } } },
         },
         plugins: {
           legend: { position: 'bottom', labels: { color: '#64748b', font: { family: 'Inter', size: 12 }, padding: 16 } },

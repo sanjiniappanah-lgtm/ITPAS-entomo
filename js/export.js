@@ -57,7 +57,7 @@ const Exporter = {
     doc.text('Progress Summary', 15, 115);
     doc.setFontSize(11);
     const stats = [
-      ['Completed Tasks', `${summary.completed} / 20`],
+      ['Completed Tasks', `${summary.completed} / ${summary.total}`],
       ['Pending Review', `${summary.pending}`],
       ['In Progress', `${summary.inProgress}`],
       ['Revision Requested', `${summary.revision}`],

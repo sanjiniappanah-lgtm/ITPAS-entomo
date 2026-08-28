@@ -69,7 +69,7 @@
         <div class="stat-card" style="--card-color: var(--primary); --card-bg: var(--primary-glow);">
           <div class="stat-icon" style="color: var(--primary);"><i class="fa-solid fa-list-check"></i></div>
           <div>
-            <div class="stat-value">20</div>
+            <div class="stat-value" id="stat-total-tasks">0</div>
             <div class="stat-label">Total Tasks Assigned</div>
           </div>
         </div>
@@ -99,16 +99,17 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title">Task Progression Details</div>
+          <div class="card-subtitle">Detailed view of all tasks and their completion status</div>
         </div>
         <div class="table-wrapper">
           <table>
             <thead>
               <tr>
-                <th>Task</th>
-                <th>Status</th>
-                <th>Due Date</th>
-                <th>Assigned On</th>
-                <th>Action</th>
+                <th>Task & Title</th>
+                <th style="width: 150px;">Status</th>
+                <th style="width: 130px;">Due Date</th>
+                <th style="width: 130px;">Assigned At</th>
+                <th style="width: 120px; text-align: right;">Action Overrides</th>
               </tr>
             </thead>
             <tbody id="task-details-body"></tbody>
@@ -118,9 +119,9 @@
     </main>
   </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
-<script src="../js/api.js"></script>
+  <script src="../js/api.js"></script>
   <script src="../js/db.js"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/automation.js"></script>
@@ -129,15 +130,17 @@
   <script src="../js/export.js"></script>
   <script>
     let user;
-    let targetInternId = new URLSearchParams(window.location.search).get('internId');
     let targetIntern;
 
     document.addEventListener('DOMContentLoaded', async () => {
-      if (!await Auth.requireRole('manager')) return;
+      const params = new URLSearchParams(window.location.search);
+      const targetInternId = params.get('internId');
       if (!targetInternId) {
+        alert('No intern ID specified.');
         window.location.href = 'interns.html';
         return;
       }
+      if (!await Auth.requireRole('manager')) return;
       user = Auth.currentUser();
       document.getElementById('user-name-label').textContent = user.name;
       document.getElementById('user-avatar-slot').innerHTML = Utils.avatarHtml(user, 36);
@@ -158,6 +161,7 @@
     function loadStats() {
       const summary = Automation.getSummary(targetIntern.id);
 
+      document.getElementById('stat-total-tasks').textContent = summary.total;
       document.getElementById('stat-completed-tasks').textContent = summary.completed;
 
       const assignments = DB.Assignments.forIntern(targetIntern.id);
