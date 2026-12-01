@@ -4,8 +4,8 @@
  */
 
 const SUPABASE_CONFIG = {
-  url: 'https://ontkznpebogzawxgvfao.supabase.co',
-  anonKey: 'sb_publishable_0khK7UjGaUcAoEDEbJlj2g_F54CcBbB',
+  url: 'https://edwazkvpxtakdzdqsuor.supabase.co',
+  anonKey: 'sb_publishable_N-oWhFpsBEvrK866-vt70A_fuYN7l_P',
 };
 
 // Ensure Supabase JS & bcryptjs are loaded
